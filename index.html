@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RageFit" />
+  <meta name="theme-color" content="#0c0d0e" />
+  <link id="dynamic-icon" rel="apple-touch-icon" href="" />
+  <title>RageFit</title>
+  <style>
+    :root {
+      --bg: #0c0d0e;
+      --surface: #141618;
+      --surface-2: #1b1e21;
+      --border: #25292e;
+      --text: #e6e8ea;
+      --muted: #8b9299;
+      --green: #4d7a5e;
+      --green-dark: #385944;
+      --red: #8c3b3b;
+      --red-dark: #692b2b;
+      --blue: #45627a;
+      --blue-dark: #324859;
+      --amber: #8f6e3a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      user-select: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 13, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      padding-top: max(12px, env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fox-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .fox-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.4px; color: var(--green); }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+
+    .btn-sm {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-rage {
+      background: var(--red-dark);
+      color: #f3dada;
+      border: 1px solid var(--red);
+    }
+
+    main { padding: 14px; max-width: 560px; margin: 0 auto; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(12, 13, 14, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 2px;
+    }
+    .tab-btn .ico { font-size: 18px; line-height: 1; }
+    .tab-btn.active { color: var(--green); }
+    .tab-btn.rage-tab.active { color: #c46a6a; }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Day pills */
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .day-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .day-pill.active {
+      background: var(--green-dark);
+      border-color: var(--green);
+      color: #e6f0ea;
+    }
+
+    /* Switches */
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .switch-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .switch-row:first-child { padding-top: 0; }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #2b3036;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #a0a8b0;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .toggle.on { background: var(--green-dark); border-color: var(--green); }
+    .toggle.on::after { transform: translateX(20px); background: #dcebe1; }
+    .toggle.red.on { background: var(--red-dark); border-color: var(--red); }
+
+    /* Exercise card */
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ex-name { font-size: 15px; font-weight: 700; color: var(--text); }
+    .ex-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .ex-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .btn-ex {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .weight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    .weight-ctrl { display: flex; align-items: center; gap: 10px; }
+    .btn-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sets-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .set-btn {
+      flex: 1;
+      min-width: 58px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .set-btn.done {
+      background: var(--green-dark);
+      border-color: var(--green);
+      color: #e6f0ea;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus, input[type="number"]:focus { border-color: var(--blue); }
+
+    .note-input { margin-top: 8px; font-size: 12px !important; }
+
+    /* Rest Timer Bar */
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--blue-dark);
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .timer-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* Checklists */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 12px;
+    }
+    .check-item.checked .check-box {
+      background: var(--green-dark);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .check-item.checked .check-label { color: var(--muted); text-decoration: line-through; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Water */
+    .water-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .water-bar {
+      height: 100%;
+      background: var(--blue);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--green-dark);
+      border: 1px solid var(--green);
+      color: #e6f0ea;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .btn-danger {
+      width: 100%;
+      background: var(--red-dark);
+      border: 1px solid var(--red);
+      color: #f3dada;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .btn-blue {
+      width: 100%;
+      background: var(--blue-dark);
+      border: 1px solid var(--blue);
+      color: #dce6ee;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .rage-img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    .rage-quote {
+      font-size: 14px;
+      line-height: 1.5;
+      background: var(--bg);
+      border: 1px solid var(--red-dark);
+      border-radius: 10px;
+      padding: 12px;
+      color: #e6d5d5;
+      font-weight: 600;
+    }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .empty-box {
+      padding: 24px 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .pr-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .pr-item:last-child { border-bottom: none; }
+
+    .svg-wrap {
+      width: 100%;
+      height: 160px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="fox-avatar" id="header-fox">🦊</div>
+      <div>
+        <div class="brand-title">RAGEFIT</div>
+        <div class="brand-sub" id="countdown-text">21 Şubat Hedefi</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-sm" onclick="document.getElementById('fox-file-input').click()">Foto</button>
+      <button class="btn-sm btn-rage" onclick="openRageModal()">RAGEBAIT</button>
+    </div>
+    <input type="file" id="fox-file-input" accept="image/*" style="display:none" />
+  </header>
+
+  <main>
+    <!-- ANTRENMAN TAB -->
+    <section id="tab-workout" class="tab-pane active">
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:11px; color:#b8c7d4;">DİNLENME SAYACI</div>
+          <div class="timer-val" id="timer-display">01:00</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-sm" onclick="startTimer(60)">60sn</button>
+          <button class="btn-sm" onclick="startTimer(90)">90sn</button>
+          <button class="btn-sm" onclick="stopTimer()">Dur</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="switch-row">
+          <div>
+            <strong>Enerjim Düşük (Hafif Mod)</strong>
+            <div style="font-size:11px; color:var(--muted);">Setleri 1 azaltır, bahaneyi bitirir</div>
+          </div>
+          <button class="toggle" id="tog-low" onclick="toggleLowEnergy()"></button>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Dışarıda Yedim (Kaçamak)</strong>
+            <div style="font-size:11px; color:var(--muted);">15 dk ekstra eğimli yürüyüş ekler</div>
+          </div>
+          <button class="toggle red" id="tog-cheat" onclick="toggleCheat()"></button>
+        </div>
+        <div class="switch-row">
+          <div>
+            <strong>Ekran Açık Kalsın (Wake Lock)</strong>
+            <div style="font-size:11px; color:var(--muted);">Antrenmanda ekran kapanmaz</div>
+          </div>
+          <button class="toggle" id="tog-wake" onclick="toggleWakeLock()"></button>
+        </div>
+      </div>
+
+      <div class="day-pills">
+        <button class="day-pill active" id="pill-0" onclick="selectDay(0)">Gün 1<br><span style="font-weight:400;font-size:10px;">Sırt & Biceps</span></button>
+        <button class="day-pill" id="pill-1" onclick="selectDay(1)">Gün 2<br><span style="font-weight:400;font-size:10px;">Omuz & Göğüs</span></button>
+        <button class="day-pill" id="pill-2" onclick="selectDay(2)">Gün 3<br><span style="font-weight:400;font-size:10px;">Bacak & Core</span></button>
+      </div>
+
+      <div id="cheat-card" class="card" style="display:none; border-color:var(--red);">
+        <div style="font-size:13px; color:#e6b8b8; font-weight:700;">Kaçamak Cezası Aktif</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Antrenman sonuna +15 dakika eğimli yürüyüş (Eğim 8-10, Hız 4.5-5) eklendi.</div>
+      </div>
+
+      <div id="exercise-list"></div>
+    </section>
+
+    <!-- BESLENME TAB -->
+    <section id="tab-nutrition" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Su Takibi</span>
+          <span id="water-label" style="color:var(--text);">0.0 / 3.0 L</span>
+        </div>
+        <div class="water-bar-wrap"><div class="water-bar" id="water-bar"></div></div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" style="flex:1;" onclick="addWater(-0.25)">-250 ml</button>
+          <button class="btn-sm" style="flex:2; background:var(--blue-dark); border-color:var(--blue);" onclick="addWater(0.25)">+250 ml İçtim</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Günlük Tartısız Öğünler</span>
+          <button class="btn-sm" id="lazy-filter-btn" onclick="toggleLazyFilter()">5 Dk Üşengeç</button>
+        </div>
+        <div id="meal-list"></div>
+      </div>
+    </section>
+
+    <!-- MARKET TAB -->
+    <section id="tab-market" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>Market Alışveriş Listesi</span>
+          <button class="btn-sm" onclick="resetMarket()">Sıfırla</button>
+        </div>
+        <div id="market-list"></div>
+      </div>
+    </section>
+
+    <!-- RAGEBAIT TAB -->
+    <section id="tab-rage" class="tab-pane">
+      <div class="card">
+        <div class="card-title"><span>Acımasız Tilki Koç</span></div>
+        <div id="rage-tab-img-wrap"></div>
+        <div class="rage-quote" id="rage-tab-quote"></div>
+        <button class="btn-primary" onclick="goWorkout()">Siktiğimin antrenmanını aç, gidiyorum</button>
+        <button class="btn-danger" onclick="nextRageQuote()">Daha da ikna et</button>
+      </div>
+    </section>
+
+    <!-- İLERLEME TAB -->
+    <section id="tab-progress" class="tab-pane">
+      <div class="card">
+        <div class="card-title"><span>Bel Ölçüsü Takibi (cm)</span></div>
+        <div style="display:flex; gap:8px;">
+          <input type="number" step="0.5" id="waist-input" placeholder="Örn: 74.5" />
+          <button class="btn-sm" style="background:var(--green-dark); border-color:var(--green); padding:0 16px;" onclick="addWaist()">Kaydet</button>
+        </div>
+        <div class="svg-wrap" id="waist-chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Kişisel Rekorlar (PR)</span></div>
+        <div id="pr-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Ayarlar & Yedek</span></div>
+        <button class="btn-sm" style="width:100%; margin-bottom:8px;" onclick="document.getElementById('fox-file-input').click()">Tilki Fotoğrafını Değiştir (Galeriden Seç)</button>
+        <button class="btn-sm" style="width:100%; color:#e6b8b8; border-color:var(--red-dark);" onclick="hardReset()">Bugünü Sıfırla</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="workout" onclick="switchTab('workout')"><span class="ico">🏋️</span>Antrenman</button>
+    <button class="tab-btn" data-tab="nutrition" onclick="switchTab('nutrition')"><span class="ico">🥗</span>Beslenme</button>
+    <button class="tab-btn" data-tab="market" onclick="switchTab('market')"><span class="ico">🛒</span>Market</button>
+    <button class="tab-btn rage-tab" data-tab="rage" onclick="switchTab('rage')"><span class="ico">🔥</span>RAGEBAIT</button>
+    <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')"><span class="ico">📈</span>İlerleme</button>
+  </nav>
+
+  <!-- Ragebait Modal -->
+  <div class="modal-backdrop" id="rage-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" style="color:#d68888;">RAGEBAIT</div>
+      </div>
+      <div id="rage-modal-img-wrap"></div>
+      <div class="rage-quote" id="rage-modal-quote"></div>
+      <button class="btn-primary" onclick="closeRageModal(); switchTab('workout');">Siktiğimin antrenmanını aç, gidiyorum</button>
+      <button class="btn-danger" onclick="nextRageQuote()">Daha da ikna et</button>
+    </div>
+  </div>
+
+  <!-- Photo Modal -->
+  <div class="modal-backdrop" id="photo-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="photo-modal-title">Alet Fotoğrafı</div>
+        <button class="btn-sm" onclick="closePhotoModal()">Kapat</button>
+      </div>
+      <div id="photo-modal-body"></div>
+      <button class="btn-primary" onclick="document.getElementById('machine-file-input').click()">Bu Aletin Fotoğrafını Seç (Galeriden)</button>
+      <a id="photo-google-link" class="btn-blue" target="_blank" rel="noopener">Google Görseller'de Ara</a>
+      <input type="file" id="machine-file-input" accept="image/*" style="display:none" />
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="video-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="video-modal-title">Hareket Videosu</div>
+        <button class="btn-sm" onclick="closeVideoModal()">Kapat</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); line-height:1.5; margin-top:0;" id="video-modal-desc"></p>
+      <a id="video-yt-link" class="btn-blue" target="_blank" rel="noopener">▶ YouTube'da Gerçek Videoyu Aç</a>
+    </div>
+  </div>
+
+  <script>
+    const RAGE_QUOTES = [
+      "Yine mi yarım bırakıyorsun amına koyayım? Başladığın her boku yarıda bırakmaktan bıkmadın mı? MACFit'e dünya kadar para bayıldın, o kart cüzdanında çürüyor. Kalk götünü, o sırtı ve omuzları çalış, ezik gibi evde yatma.",
+      "Kaslı olayım, belim incecik olsun, simitler erisin... Sonra ne? 'Ay bugün enerjim yok.' Siktir git oradan! İki saat telefonda kaydırırken parmakların yorulmuyordu ama? Hâlâ neyin tatavasını yapıyorsun?",
+      "Şu ekrandaki tilkiye bak, senden daha istikrarlı duruyor amk. Hem aldığın o kadar tavuğa, lora yazık hem de MACFit üyeliğine. Kalk o çantayı al, salona git, yarım bıraktığın ne varsa bu sefer siksen de bitir.",
+      "Aynaya bakıp 'neden değişmiyorum' diye ağlamayı biliyorsun ama iki damla ter dökmeye gelince kediye dönüyorsun. Bu sefer de bırakırsan bir daha kas falan hayal etme, siktir git uyu.",
+      "Parayı basıp salona yazılırken iyiydi, şimdi gelince bahane sıçıyorsun. Hafif modda bile olsa o salona gireceksin. O göt o eğimli yürüyüş bandına çıkacak, başka yolu yok!",
+      "Üşengeçlikten çürüyüp gideceksin amk. Bugün gitmezsen yarın da gitmeyeceksin, bunu ikimiz de biliyoruz. Telefonu bırak, ayakkabını giy, siktir git salona."
+    ];
+
+    const DAYS = [
+      {
+        title: "Gün 1: Sırt & Biceps",
+        exercises: [
+          { id: "lat", name: "Lat Machine (Technogym 900)", sets: 4, reps: "10-12", defaultW: 25, cue: "Göğsü dik tut, barı köprücük kemiğine çek, sırtı sıkıştır.", q: "Technogym Selection 900 Lat Machine", yt: "Technogym Lat Machine how to use" },
+          { id: "pulley", name: "Pulley / Seated Cable Row", sets: 3, reps: "12", defaultW: 20, cue: "Belini kambur yapma, dirsekleri geriye çekip kürek kemiklerini birbirine yaklaştır.", q: "Technogym Selection 900 Pulley", yt: "Seated cable row proper form" },
+          { id: "lowrow", name: "Low Row (Göğüs Destekli)", sets: 3, reps: "12", defaultW: 20, cue: "Göğsünü pede yasla, kolları kontrollü şekilde geriye çek.", q: "Technogym Selection 900 Low Row", yt: "Technogym Low Row machine" },
+          { id: "bicep", name: "Dumbbell Bicep Curl", sets: 3, reps: "12", defaultW: 5, cue: "Dirsekleri gövdeye sabitle, sallanmadan kaldır.", q: "Dumbbell bicep curl", yt: "dumbbell bicep curl proper form" }
+        ]
+      },
+      {
+        title: "Gün 2: Omuz & Göğüs",
+        exercises: [
+          { id: "chest", name: "Chest Press (Technogym 900)", sets: 4, reps: "10-12", defaultW: 15, cue: "Omuzları geriye sabitle, nefes vererek ileri it.", q: "Technogym Selection 900 Chest Press", yt: "Technogym Chest Press how to use" },
+          { id: "shoulder", name: "Shoulder Press (Dumbbell)", sets: 3, reps: "10-12", defaultW: 5, cue: "Karını sık, belini çukurlaştırmadan yukarı it.", q: "Dumbbell shoulder press", yt: "dumbbell shoulder press form" },
+          { id: "latraise", name: "Lateral Raise (Yan Omuz)", sets: 3, reps: "15", defaultW: 3, cue: "Dirsekler hafif bükülü, omuz hizasına kadar kontrollü aç.", q: "Dumbbell lateral raise", yt: "lateral raise proper form" },
+          { id: "tricep", name: "Cable Tricep Pushdown", sets: 3, reps: "12", defaultW: 10, cue: "Dirsekler sabit, sadece ön kolu aşağı indir.", q: "Cable tricep pushdown", yt: "tricep rope pushdown form" }
+        ]
+      },
+      {
+        title: "Gün 3: Bacak & Core",
+        exercises: [
+          { id: "legpress", name: "Leg Press (Technogym 900)", sets: 4, reps: "12", defaultW: 40, cue: "Dizleri en üstte kilitleme, topuklardan güç alarak it.", q: "Technogym Selection 900 Leg Press", yt: "Technogym Leg Press proper form" },
+          { id: "rdl", name: "Dumbbell Romanian Deadlift", sets: 3, reps: "12", defaultW: 7.5, cue: "Sırt düz, kalçayı geriye iterek arka bacağı esnet.", q: "Dumbbell RDL", yt: "dumbbell romanian deadlift form" },
+          { id: "plank", name: "Plank", sets: 3, reps: "45 sn", defaultW: 0, cue: "Kalçayı düşürme, karın ve kalçayı aynı anda sık.", q: "Plank exercise", yt: "proper plank form" },
+          { id: "crunch", name: "Dead Bug / Crunch", sets: 3, reps: "15", defaultW: 0, cue: "Beli yere yapıştır, boyundan çekme.", q: "Dead bug core exercise", yt: "dead bug exercise form" }
+        ]
+      }
+    ];
+
+    const MEALS = [
+      { id: "m1", text: "Kahvaltı: 2-3 haşlanmış/omlet yumurta + lor peyniri + salatalık/yeşillik", lazy: true },
+      { id: "m2", text: "Öğle: 1 avuç içi kadar tavuk/ton balığı + 1 kase yoğurt", lazy: true },
+      { id: "m3", text: "Ara Öğün: 1 kase süzme yoğurt veya lor + 1 meyve", lazy: true },
+      { id: "m4", text: "Akşam: Izgara/haşlama et veya tavuk + bol salata + 3-4 kaşık bulgur/pirinç", lazy: false }
+    ];
+
+    const MARKET = [
+      { id: "k1", text: "Yumurta (15'li / 30'lu)" },
+      { id: "k2", text: "Tavuk göğsü / kalça şiş" },
+      { id: "k3", text: "Lor peyniri" },
+      { id: "k4", text: "Süzme yoğurt" },
+      { id: "k5", text: "Ton balığı (zeytinyağlı veya suda)" },
+      { id: "k6", text: "Salatalık, domates, roka/marul" },
+      { id: "k7", text: "Muz / Elma" },
+      { id: "k8", text: "Yulaf ezmesi / Bulgur" }
+    ];
+
+    const STORAGE_KEY = "ragefit_state_v1";
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      date: todayStr(),
+      day: 0,
+      lowEnergy: false,
+      cheat: false,
+      water: 0,
+      weights: {},
+      prs: {},
+      notes: {},
+      setsDone: {},
+      mealsDone: {},
+      marketDone: {},
+      waist: [],
+      foxImg: "",
+      machineImgs: {}
+    };
+
+    // Midnight auto reset for daily fields
+    if (state.date !== todayStr()) {
+      state.date = todayStr();
+      state.water = 0;
+      state.setsDone = {};
+      state.mealsDone = {};
+      state.cheat = false;
+      state.lowEnergy = false;
+      save();
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Countdown to Feb 21
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 1, 21);
+      if (now > target) target = new Date(now.getFullYear() + 1, 1, 21);
+      const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      document.getElementById("countdown-text").textContent = `21 Şubat hedefine ${diff} gün`;
+    }
+
+    // Fox avatar
+    function renderFox() {
+      const h = document.getElementById("header-fox");
+      const iconLink = document.getElementById("dynamic-icon");
+      const rTab = document.getElementById("rage-tab-img-wrap");
+      const rMod = document.getElementById("rage-modal-img-wrap");
+      if (state.foxImg) {
+        h.innerHTML = `<img src="${state.foxImg}" alt="fox" />`;
+        iconLink.href = state.foxImg;
+        const imgTag = `<img src="${state.foxImg}" class="rage-img" alt="Tilki Koç" />`;
+        rTab.innerHTML = imgTag;
+        rMod.innerHTML = imgTag;
+      } else {
+        h.textContent = "🦊";
+        rTab.innerHTML = `<div class="empty-box">Sağ üstteki <b>Foto</b> butonundan tilki görselini seç.</div>`;
+        rMod.innerHTML = `<div class="empty-box">Tilki görseli eklemek için üstteki <b>Foto</b> butonunu kullan.</div>`;
+      }
+    }
+
+    document.getElementById("fox-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.foxImg = reader.result;
+        save();
+        renderFox();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Tabs
+    function switchTab(id) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`tab-${id}`).classList.add("active");
+      document.querySelector(`.tab-btn[data-tab="${id}"]`).classList.add("active");
+      if (id === "progress") renderProgress();
+    }
+
+    function goWorkout() {
+      switchTab("workout");
+    }
+
+    // Ragebait
+    let quoteIdx = 0;
+    function nextRageQuote() {
+      quoteIdx = (quoteIdx + 1) % RAGE_QUOTES.length;
+      const q = RAGE_QUOTES[quoteIdx];
+      document.getElementById("rage-tab-quote").textContent = q;
+      document.getElementById("rage-modal-quote").textContent = q;
+    }
+    function openRageModal() {
+      document.getElementById("rage-modal").classList.add("open");
+    }
+    function closeRageModal() {
+      document.getElementById("rage-modal").classList.remove("open");
+    }
+
+    // Workout
+    function selectDay(idx) {
+      state.day = idx;
+      save();
+      renderWorkout();
+    }
+
+    function toggleLowEnergy() {
+      state.lowEnergy = !state.lowEnergy;
+      save();
+      renderWorkout();
+    }
+
+    function toggleCheat() {
+      state.cheat = !state.cheat;
+      save();
+      renderWorkout();
+    }
+
+    // Wake Lock
+    let wakeLock = null;
+    async function toggleWakeLock() {
+      const tog = document.getElementById("tog-wake");
+      try {
+        if (!wakeLock && "wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+          tog.classList.add("on");
+          wakeLock.addEventListener("release", () => {
+            wakeLock = null;
+            tog.classList.remove("on");
+          });
+        } else if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+          tog.classList.remove("on");
+        }
+      } catch (e) {
+        tog.classList.remove("on");
+      }
+    }
+
+    // Timer
+    let timerInt = null;
+    let timerLeft = 60;
+    function formatTime(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value = 660;
+        o.start();
+        setTimeout(() => { o.stop(); ctx.close(); }, 280);
+      } catch (e) {}
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    }
+    function startTimer(sec) {
+      stopTimer();
+      timerLeft = sec;
+      document.getElementById("timer-display").textContent = formatTime(timerLeft);
+      timerInt = setInterval(() => {
+        timerLeft--;
+        document.getElementById("timer-display").textContent = formatTime(Math.max(0, timerLeft));
+        if (timerLeft <= 0) {
+          stopTimer();
+          beep();
+        }
+      }, 1000);
+    }
+    function stopTimer() {
+      if (timerInt) { clearInterval(timerInt); timerInt = null; }
+    }
+
+    function changeWeight(id, delta) {
+      const ex = DAYS.flatMap(d => d.exercises).find(x => x.id === id);
+      const cur = state.weights[id] ?? ex.defaultW;
+      const next = Math.max(0, Math.round((cur + delta) * 2) / 2);
+      state.weights[id] = next;
+      if (!state.prs[id] || next > state.prs[id]) state.prs[id] = next;
+      save();
+      renderWorkout();
+    }
+
+    function toggleSet(id, sIdx) {
+      const key = `${id}_${sIdx}`;
+      state.setsDone[key] = !state.setsDone[key];
+      save();
+      renderWorkout();
+      if (state.setsDone[key]) startTimer(60);
+    }
+
+    function updateNote(id, val) {
+      state.notes[id] = val;
+      save();
+    }
+
+    function renderWorkout() {
+      document.querySelectorAll(".day-pill").forEach((p, i) => p.classList.toggle("active", i === state.day));
+      document.getElementById("tog-low").classList.toggle("on", state.lowEnergy);
+      document.getElementById("tog-cheat").classList.toggle("on", state.cheat);
+      document.getElementById("cheat-card").style.display = state.cheat ? "block" : "none";
+
+      const day = DAYS[state.day];
+      const container = document.getElementById("exercise-list");
+      container.innerHTML = day.exercises.map(ex => {
+        const w = state.weights[ex.id] ?? ex.defaultW;
+        const setCount = state.lowEnergy ? Math.max(2, ex.sets - 1) : ex.sets;
+        let setsHtml = "";
+        for (let i = 0; i < setCount; i++) {
+          const done = !!state.setsDone[`${ex.id}_${i}`];
+          setsHtml += `<button class="set-btn ${done ? "done" : ""}" onclick="toggleSet('${ex.id}', ${i})">Set ${i + 1}</button>`;
+        }
+        return `
+          <div class="ex-card">
+            <div class="ex-head">
+              <div>
+                <div class="ex-name">${ex.name}</div>
+                <div class="ex-meta">${setCount} Set × ${ex.reps}</div>
+              </div>
+            </div>
+            <div class="ex-actions">
+              <button class="btn-ex" onclick="openPhotoModal('${ex.id}')">📷 Alet Fotoğrafı</button>
+              <button class="btn-ex" onclick="openVideoModal('${ex.id}')">▶ Gerçek Video</button>
+            </div>
+            ${ex.defaultW > 0 ? `
+              <div class="weight-row">
+                <span style="font-size:12px; color:var(--muted);">Ağırlık</span>
+                <div class="weight-ctrl">
+                  <button class="btn-circle" onclick="changeWeight('${ex.id}', -2.5)">−</button>
+                  <strong style="min-width:52px; text-align:center;">${w} kg</strong>
+                  <button class="btn-circle" onclick="changeWeight('${ex.id}', 2.5)">+</button>
+                </div>
+              </div>` : ``}
+            <div class="sets-row">${setsHtml}</div>
+            <input class="note-input" type="text" placeholder="Koltuk / ayar notu (örn: Koltuk 3)" value="${(state.notes[ex.id] || "").replace(/"/g, "&quot;")}" onchange="updateNote('${ex.id}', this.value)" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Photo & Video Modals
+    let currentExId = null;
+    function openPhotoModal(id) {
+      currentExId = id;
+      const ex = DAYS.flatMap(d => d.exercises).find(x => x.id === id);
+      document.getElementById("photo-modal-title").textContent = ex.name;
+      const img = state.machineImgs[id];
+      document.getElementById("photo-modal-body").innerHTML = img
+        ? `<img src="${img}" class="photo-preview" alt="${ex.name}" />`
+        : `<div class="empty-box">Henüz fotoğraf seçilmedi.<br>Aşağıdan galerinden bu aletin fotoğrafını bir kez seç, kalıcı kaydedilsin.</div>`;
+      document.getElementById("photo-google-link").href = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ex.q)}`;
+      document.getElementById("photo-modal").classList.add("open");
+    }
+    function closePhotoModal() {
+      document.getElementById("photo-modal").classList.remove("open");
+    }
+    document.getElementById("machine-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file || !currentExId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.machineImgs[currentExId] = reader.result;
+        save();
+        openPhotoModal(currentExId);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openVideoModal(id) {
+      const ex = DAYS.flatMap(d => d.exercises).find(x => x.id === id);
+      document.getElementById("video-modal-title").textContent = ex.name;
+      document.getElementById("video-modal-desc").textContent = ex.cue;
+      document.getElementById("video-yt-link").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.yt)}`;
+      document.getElementById("video-modal").classList.add("open");
+    }
+    function closeVideoModal() {
+      document.getElementById("video-modal").classList.remove("open");
+    }
+
+    // Water & Meals
+    let lazyOnly = false;
+    function addWater(delta) {
+      state.water = Math.max(0, Math.min(4, Math.round((state.water + delta) * 100) / 100));
+      save();
+      renderNutrition();
+    }
+    function toggleLazyFilter() {
+      lazyOnly = !lazyOnly;
+      renderNutrition();
+    }
+    function toggleMeal(id) {
+      state.mealsDone[id] = !state.mealsDone[id];
+      save();
+      renderNutrition();
+    }
+    function renderNutrition() {
+      document.getElementById("water-label").textContent = `${state.water.toFixed(2)} / 3.0 L`;
+      document.getElementById("water-bar").style.width = `${Math.min(100, (state.water / 3) * 100)}%`;
+      const btn = document.getElementById("lazy-filter-btn");
+      btn.style.background = lazyOnly ? "var(--green-dark)" : "var(--surface-2)";
+      btn.style.borderColor = lazyOnly ? "var(--green)" : "var(--border)";
+
+      const list = lazyOnly ? MEALS.filter(m => m.lazy) : MEALS;
+      document.getElementById("meal-list").innerHTML = list.map(m => `
+        <div class="check-item ${state.mealsDone[m.id] ? "checked" : ""}" onclick="toggleMeal('${m.id}')">
+          <div class="check-box">${state.mealsDone[m.id] ? "✓" : ""}</div>
+          <div class="check-label">${m.text}${m.lazy ? '<span class="badge">5 dk</span>' : ""}</div>
+        </div>
+      `).join("");
+    }
+
+    // Market
+    function toggleMarket(id) {
+      state.marketDone[id] = !state.marketDone[id];
+      save();
+      renderMarket();
+    }
+    function resetMarket() {
+      state.marketDone = {};
+      save();
+      renderMarket();
+    }
+    function renderMarket() {
+      document.getElementById("market-list").innerHTML = MARKET.map(m => `
+        <div class="check-item ${state.marketDone[m.id] ? "checked" : ""}" onclick="toggleMarket('${m.id}')">
+          <div class="check-box">${state.marketDone[m.id] ? "✓" : ""}</div>
+          <div class="check-label">${m.text}</div>
+        </div>
+      `).join("");
+    }
+
+    // Progress
+    function addWaist() {
+      const inp = document.getElementById("waist-input");
+      const val = parseFloat(inp.value);
+      if (isNaN(val) || val <= 0) return;
+      state.waist.push({ date: todayStr().slice(5), val });
+      if (state.waist.length > 14) state.waist.shift();
+      inp.value = "";
+      save();
+      renderProgress();
+    }
+    function renderProgress() {
+      const chart = document.getElementById("waist-chart");
+      if (state.waist.length < 2) {
+        chart.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--muted);">Grafik için en az 2 ölçüm ekle.</div>`;
+      } else {
+        const vals = state.waist.map(x => x.val);
+        const min = Math.min(...vals) - 1;
+        const max = Math.max(...vals) + 1;
+        const w = 300, h = 130;
+        const pts = state.waist.map((p, i) => {
+          const x = 16 + (i / (state.waist.length - 1)) * (w - 32);
+          const y = h - 20 - ((p.val - min) / (max - min)) * (h - 36);
+          return `${x},${y}`;
+        }).join(" ");
+        chart.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%">
+            <polyline fill="none" stroke="#4d7a5e" stroke-width="2.5" points="${pts}" />
+            ${state.waist.map((p, i) => {
+              const x = 16 + (i / (state.waist.length - 1)) * (w - 32);
+              const y = h - 20 - ((p.val - min) / (max - min)) * (h - 36);
+              return `<circle cx="${x}" cy="${y}" r="3.5" fill="#7ab08d" />
+                      <text x="${x}" y="${y - 8}" fill="#e6e8ea" font-size="9" text-anchor="middle">${p.val}</text>
+                      <text x="${x}" y="${h - 4}" fill="#8b9299" font-size="8" text-anchor="middle">${p.date}</text>`;
+            }).join("")}
+          </svg>
+        `;
+      }
+
+      const prList = document.getElementById("pr-list");
+      const allEx = DAYS.flatMap(d => d.exercises).filter(x => x.defaultW > 0);
+      prList.innerHTML = allEx.map(ex => `
+        <div class="pr-item">
+          <span style="color:var(--muted);">${ex.name}</span>
+          <strong>${state.prs[ex.id] ?? ex.defaultW} kg</strong>
+        </div>
+      `).join("");
+    }
+
+    function hardReset() {
+      state.water = 0;
+      state.setsDone = {};
+      state.mealsDone = {};
+      state.cheat = false;
+      state.lowEnergy = false;
+      save();
+      renderWorkout();
+      renderNutrition();
+    }
+
+    // Init
+    updateCountdown();
+    renderFox();
+    nextRageQuote();
+    renderWorkout();
+    renderNutrition();
+    renderMarket();
+    renderProgress();
+  </script>
+</body>
+</html>
